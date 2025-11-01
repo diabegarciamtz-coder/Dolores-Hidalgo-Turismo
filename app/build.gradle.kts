@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.tudominio.doloreshidalgoturismo"
-    compileSdk = 34
+    namespace = "mx.edu.utng.dmg.doloreshidalgoturismo"
+    compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.tudominio.doloreshidalgoturismo"
+        applicationId = "mx.edu.utng.dmg.doloreshidalgoturismo"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
     }

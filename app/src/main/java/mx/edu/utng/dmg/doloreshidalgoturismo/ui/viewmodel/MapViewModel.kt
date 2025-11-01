@@ -6,6 +6,7 @@ import com.google.android.gms.maps.model.LatLng
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import mx.edu.utng.dmg.doloreshidalgoturismo.data.model.PlaceEntity
+import mx.edu.utng.dmg.doloreshidalgoturismo.data.model.PlaceStatistics
 import mx.edu.utng.dmg.doloreshidalgoturismo.data.repository.PlaceRepository
 import mx.edu.utng.dmg.doloreshidalgoturismo.utils.Logger
 
@@ -23,6 +24,22 @@ class MapViewModel(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
+        )
+
+    // Estadísticas sobre los lugares guardados
+    val placeStatistics: StateFlow<PlaceStatistics> = places
+        .map { placesList ->
+            PlaceStatistics(
+                totalPlaces = placesList.size,
+                favoriteCount = placesList.count { it.isFavorite },
+                categoryCounts = placesList.groupingBy { it.category }.eachCount(),
+                mostRecentPlace = placesList.maxByOrNull { it.createdAt }
+            )
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = PlaceStatistics()
         )
 
     // Lugar seleccionado para editar

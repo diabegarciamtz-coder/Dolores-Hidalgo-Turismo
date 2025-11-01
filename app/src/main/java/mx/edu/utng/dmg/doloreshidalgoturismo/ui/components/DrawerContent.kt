@@ -8,8 +8,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import mx.edu.utng.dmg.doloreshidalgoturismo.ui.componentspackage.StatisticsPanel
-import mx.edu.utng.dmg.doloreshidalgoturismo.ui.viewmodel.PlaceStatistics
+import mx.edu.utng.dmg.doloreshidalgoturismo.data.model.PlaceStatistics
+
 
 /**
  * Contenido del menú lateral (Navigation Drawer)
@@ -17,7 +17,7 @@ import mx.edu.utng.dmg.doloreshidalgoturismo.ui.viewmodel.PlaceStatistics
  */
 @Composable
 fun DrawerContent(
-    statistics: StatisticsPanel,
+    statistics: PlaceStatistics,
     onCloseDrawer: () -> Unit,
     onExportData: () -> Unit,
     onImportData: () -> Unit,
